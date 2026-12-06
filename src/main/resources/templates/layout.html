@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} ?: 'BloodLink | Blood Donation Management'">BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="shell">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            
+            <nav>
+                <a th:classappend="${page=='dashboard'}?' active'" href="/">▦ &nbsp; Dashboard</a>
+                <a th:classappend="${page=='donor-form'}?' active'" href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a th:classappend="${page=='donors'}?' active'" href="/donors">♙ &nbsp; Manage Donors</a>
+                <a th:classappend="${page=='search'}?' active'" href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a th:classappend="${page=='requests'}?' active'" href="/requests">♡ &nbsp; Blood Requests</a>
+                <a th:classappend="${page=='donations'}?' active'" href="/donations">✚ &nbsp; Donation Management</a>
+                <a th:classappend="${page=='hospitals'}?' active'" href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a th:classappend="${page=='areas'}?' active'" href="/areas">⌖ &nbsp; Area Management</a>
+                <a th:classappend="${page=='reports'}?' active'" href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a th:classappend="${page=='monthly-analysis'}?' active'" href="/monthly-analysis">▥ &nbsp; Monthly Analysis</a>
+                <a th:classappend="${page=='users'}?' active'" href="/users">♧ &nbsp; User Management</a>
+                <a th:classappend="${page=='backup'}?' active'" href="/backup">⇧ &nbsp; Database Backup</a>
+                <a th:classappend="${page=='settings'}?' active'" href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+            
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+            
+            <section class="content" th:insert="~{::content}"></section>
+        </main>
+        
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
+
+

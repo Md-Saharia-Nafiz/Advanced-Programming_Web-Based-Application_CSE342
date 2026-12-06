@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            <nav>
+                <a class="" href="/">▦ &nbsp; Dashboard</a>
+                <a class="" href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a class="" href="/donors">♙ &nbsp; Manage Donors</a>
+                <a class="active" href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a class="" href="/requests">♡ &nbsp; Blood Requests</a>
+                <a class="" href="/donations">✚ &nbsp; Donation Management</a>
+                <a class="" href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a class="" href="/areas">⌖ &nbsp; Area Management</a>
+                <a class="" href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a class="" href="/users">♧ &nbsp; User Management</a>
+                <a class="" href="/backup">⇧ &nbsp; Database Backup</a>
+                <a class="" href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+
+            <section class="content">
+                <h1>Search Blood Donor</h1>
+                <p class="sub">Find available donors by blood group and Dhaka area.</p>
+
+                <form class="panel search-filters" method="get">
+                    <label>
+                        Blood Group
+                        <select name="group">
+                            <option value="All">All Blood Groups</option>
+                            <option th:each="g:${groups}" th:value="${g}" th:text="${g}" th:selected="${group==g}"></option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Area
+                        <select name="area">
+                            <option value="">All Dhaka Areas</option>
+                            <option th:each="a:${areas}" th:value="${a.name}" th:text="${a.name}" th:selected="${area==a.name}"></option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Availability
+                        <select name="availability">
+                            <option value="Available" th:selected="${availability=='Available'}">Available only</option>
+                            <option value="All" th:selected="${availability=='All'}">Include unavailable</option>
+                        </select>
+                    </label>
+
+                    <button class="btn">Search Donors</button>
+                </form>
+
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Donor Code</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Blood Group</th>
+                                <th>Area</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="d:${rows}">
+                                <td th:text="${d.donorCode}"></td>
+                                <td th:text="${d.name}"></td>
+                                <td th:text="${d.phone}"></td>
+                                <td th:text="${d.bloodGroup}"></td>
+                                <td th:text="${d.area}"></td>
+                                <td th:text="${d.availability}"></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(rows)}">
+                                <td colspan="6" class="empty">No matching donors found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

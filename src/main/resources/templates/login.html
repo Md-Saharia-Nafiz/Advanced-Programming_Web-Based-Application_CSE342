@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+    <main class="login-card">
+        <div class="logo large">🩸 BloodLink</div>
+        <p class="muted center">SMART BLOOD DONOR MANAGEMENT SYSTEM</p>
+
+        <form method="post" action="/login/prepare">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" th:value="${username}"
+                   style="font-weight:700;" placeholder="Enter your username" required autofocus>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   style="font-weight:700;" placeholder="Enter your password" required>
+
+            <p class="login-error" th:if="${error}" th:text="${error}"></p>
+            <button type="submit" class="btn full">LOGIN</button>
+        </form>
+    </main>
+</body>
+</html>

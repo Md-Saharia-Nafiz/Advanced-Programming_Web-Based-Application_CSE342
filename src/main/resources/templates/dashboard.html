@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css(v=3)}">
+    <style>
+      .stat.c-purple strong,.stat.c-purple span{color:#8e24aa!important}
+      .stat.c-rose strong,.stat.c-rose span{color:#e11d74!important}
+      .stat.c-green strong,.stat.c-green span{color:#16a34a!important}
+      .stat.c-tomato strong,.stat.c-tomato span{color:#ff6347!important}
+      .stat.c-blue strong,.stat.c-blue span{color:#2563eb!important}
+      .stat.c-maroon strong,.stat.c-maroon span{color:#b00020!important}
+      .comp-pct.rbc{color:#d64545!important}.comp-pct.wbc{color:#1f9d55!important}.comp-pct.plt{color:#2f6fd0!important}
+      .comp-fill.rbc{background:#d64545!important}.comp-fill.wbc{background:#1f9d55!important}.comp-fill.plt{background:#2f6fd0!important}
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            
+            <nav>
+                <a class="active" href="/">▦ &nbsp; Dashboard</a>
+                <a href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a href="/donors">♙ &nbsp; Manage Donors</a>
+                <a href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a href="/requests">♡ &nbsp; Blood Requests</a>
+                <a href="/donations">✚ &nbsp; Donation Management</a>
+                <a href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a href="/areas">⌖ &nbsp; Area Management</a>
+                <a href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a href="/users">♧ &nbsp; User Management</a>
+                <a href="/backup">⇧ &nbsp; Database Backup</a>
+                <a href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+
+            <section class="content">
+                <h1>Dashboard</h1>
+                <p class="sub">Overview of your blood donation management system.</p>
+
+                <!-- STATS GRID -->
+                <div class="stats">
+                    <div class="stat c-purple">
+                        <span style="color:#8e24aa">REGISTERED DONORS</span>
+                        <strong style="color:#8e24aa" th:text="${donorCount}">0</strong>
+                    </div>
+                    <div class="stat c-rose">
+                        <span style="color:#e11d74">BLOOD REQUESTS</span>
+                        <strong style="color:#e11d74" th:text="${requestCount}">0</strong>
+                    </div>
+                    <div class="stat c-green">
+                        <span style="color:#16a34a">SUCCESSFUL DONATIONS</span>
+                        <strong style="color:#16a34a" th:text="${donationCount}">0</strong>
+                    </div>
+                    <div class="stat c-tomato">
+                        <span style="color:#ff6347">PENDING REQUESTS</span>
+                        <strong style="color:#ff6347" th:text="${pendingCount}">0</strong>
+                    </div>
+                    <div class="stat c-blue">
+                        <span style="color:#2563eb">AVAILABLE DONORS</span>
+                        <strong style="color:#2563eb" th:text="${availableCount}">0</strong>
+                    </div>
+                    <div class="stat c-maroon">
+                        <span style="color:#b00020">EMERGENCY REQUESTS</span>
+                        <strong style="color:#b00020" th:text="${emergencyCount}">0</strong>
+                    </div>
+                </div>
+
+                <!-- BLOOD COMPONENTS PANEL -->
+                <div class="panel components">
+                    <h2 class="comp-title">BLOOD COMPONENTS</h2>
+                    <p class="comp-sub">Approximate estimates of whole-blood volume</p>
+
+                    <div class="comp-card">
+                        <div class="comp-head">
+                            <h3>Red Blood Cells (RBC)</h3>
+                            <b class="comp-pct rbc" style="color:#d64545">44%</b>
+                        </div>
+                        <div class="comp-track"><div class="comp-fill rbc" style="width:97.8%;background:#d64545"></div></div>
+                        <p>Red Blood Cells are the most abundant blood cells, rich in hemoglobin, which gives blood its red color. They carry oxygen from the lungs to every tissue and bring carbon dioxide back to be exhaled. Made in the bone marrow, they live for about 120 days.</p>
+                    </div>
+
+                    <div class="comp-card">
+                        <div class="comp-head">
+                            <h3>White Blood Cells (WBC)</h3>
+                            <b class="comp-pct wbc" style="color:#1f9d55">0.7%</b>
+                        </div>
+                        <div class="comp-track"><div class="comp-fill wbc" style="width:1.6%;background:#1f9d55"></div></div>
+                        <p>White Blood Cells are the core defenders of the immune system. They track down and destroy bacteria, viruses and dead cells, for example by engulfing them (phagocytosis), helping the body resist infection and disease.</p>
+                    </div>
+
+                    <div class="comp-card">
+                        <div class="comp-head">
+                            <h3>Platelets</h3>
+                            <b class="comp-pct plt" style="color:#2f6fd0">0.3%</b>
+                        </div>
+                        <div class="comp-track"><div class="comp-fill plt" style="width:0.7%;background:#2f6fd0"></div></div>
+                        <p>Platelets are the smallest blood components. When a vessel is injured they gather at the wound and trigger clotting to stop bleeding. They are produced from megakaryocytes in the bone marrow and are essential for hemostasis.</p>
+                    </div>
+                </div>
+
+                <!-- RECENT BLOOD REQUESTS TABLE -->
+                <div class="panel">
+                    <h2>Recent Blood Requests</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Blood Group</th>
+                                    <th>Area</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${recentRequests}">
+                                    <td th:text="${r.patientName}"></td>
+                                    <td th:text="${r.bloodGroup}"></td>
+                                    <td th:text="${r.area}"></td>
+                                    <td><span class="pill" th:text="${r.status}"></span></td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(recentRequests)}">
+                                    <td colspan="4" class="empty">No requests yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

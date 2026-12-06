@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monthly Analysis | BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="/">🩸 BloodLink</a><div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+        <nav>
+            <a href="/">▦ &nbsp; Dashboard</a><a href="/donors/new">＋ &nbsp; Donor Registration</a>
+            <a href="/donors">♙ &nbsp; Manage Donors</a><a href="/search">⌕ &nbsp; Search Blood Donor</a>
+            <a href="/requests">♡ &nbsp; Blood Requests</a><a href="/donations">✚ &nbsp; Donation Management</a>
+            <a href="/hospitals">＋ &nbsp; Hospital Management</a><a href="/areas">⌖ &nbsp; Area Management</a>
+            <a href="/reports">▤ &nbsp; Reports & Analytics</a>
+            <a class="active" href="/monthly-analysis">▥ &nbsp; Monthly Analysis</a>
+            <a href="/users">♧ &nbsp; User Management</a><a href="/backup">⇧ &nbsp; Database Backup</a><a href="/settings">⚙ &nbsp; Settings</a>
+        </nav>
+        <div class="side-bottom"><small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small><a class="logout" href="/logout">↪ &nbsp; Logout</a></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><span>BloodLink <span class="muted">/ Monthly Analysis</span></span><span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span></header>
+        <section class="content monthly-page">
+            <div class="monthly-heading"><div><span class="eyebrow">YEARLY PERFORMANCE</span><h1>Monthly Analysis</h1><p class="sub">Explore BloodLink activity month by month for 2026.</p></div><span class="year-pill">2026</span></div>
+            <div class="monthly-note">Select any available month to view its donor, request, donation and hospital analytics. December will unlock when its reporting period is available.</div>
+            <div class="month-grid">
+                <a class="month-card" th:each="month,iter : ${months}" th:if="${iter.index < 11}" th:href="@{/monthly-analysis/{n}(n=${iter.index + 1})}">
+                    <span class="month-icon">▥</span><span class="month-name" th:text="${month}">January</span>
+                    <span class="month-meta">2026 · View analysis</span><span class="month-open">VIEW REPORT <b>↗</b></span>
+                </a>
+                <div class="month-card month-locked">
+                    <span class="month-icon">🔒</span><span class="month-name">December</span>
+                    <span class="month-meta">2026 · Not available yet</span><span class="month-status">NO DATA · LOCKED</span>
+                </div>
+            </div>
+            <div class="monthly-footer"><span>📊</span><div><b>Data-driven insights</b><p>Monthly charts are calculated from donor registration dates, blood request dates and actual donation dates stored in the system.</p></div></div>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

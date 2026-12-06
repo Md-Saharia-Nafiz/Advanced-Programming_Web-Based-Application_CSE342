@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            <nav>
+                <a class="" href="/">▦ &nbsp; Dashboard</a>
+                <a class="" href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a class="" href="/donors">♙ &nbsp; Manage Donors</a>
+                <a class="" href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a class="" href="/requests">♡ &nbsp; Blood Requests</a>
+                <a class="" href="/donations">✚ &nbsp; Donation Management</a>
+                <a class="active" href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a class="" href="/areas">⌖ &nbsp; Area Management</a>
+                <a class="" href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a class="" href="/users">♧ &nbsp; User Management</a>
+                <a class="" href="/backup">⇧ &nbsp; Database Backup</a>
+                <a class="" href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+
+            <section class="content">
+                <h1>Hospital Management</h1>
+                <p class="sub">Add and manage hospitals in the directory.</p>
+
+                <!-- Add Hospital Form -->
+                <form class="panel form-grid" method="post" action="/hospitals/save">
+                    <label>Hospital Name *
+                        <input name="name" required>
+                    </label>
+                    <label>Area
+                        <input name="area">
+                    </label>
+                    <label>Address
+                        <input name="address">
+                    </label>
+                    <label>Phone
+                        <input name="phone">
+                    </label>
+                    <label>Website URL
+                        <input name="website" type="url" placeholder="https://example.com">
+                    </label>
+                    <label>Type
+                        <select name="type">
+                            <option>Government</option>
+                            <option>Private</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn">Add Hospital</button>
+                    </div>
+                </form>
+
+                <!-- Hospitals Table -->
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Area</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Type</th>
+                                <th>Website</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="h : ${rows}">
+                                <td>
+                                    <a th:if="${h.website != null and !#strings.isEmpty(h.website)}"
+                                       th:href="${h.website}" th:text="${h.name}"
+                                       target="_blank" rel="noopener noreferrer" class="hospital-link"></a>
+                                    <span th:unless="${h.website != null and !#strings.isEmpty(h.website)}" th:text="${h.name}"></span>
+                                </td>
+                                <td th:text="${h.area}"></td>
+                                <td th:text="${h.address}"></td>
+                                <td th:text="${h.phone}"></td>
+                                <td th:text="${h.type}"></td>
+                                <td>
+                                    <a th:if="${h.website != null and !#strings.isEmpty(h.website)}"
+                                       th:href="${h.website}" th:text="'Visit website'"
+                                       target="_blank" rel="noopener noreferrer" class="hospital-link">Visit website</a>
+                                    <span th:unless="${h.website != null and !#strings.isEmpty(h.website)}">—</span>
+                                </td>
+                                <td>
+                                    <form method="post" th:action="@{/hospitals/{id}/delete(id=${h.id})}">
+                                        <button class="btn tiny danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
+
+

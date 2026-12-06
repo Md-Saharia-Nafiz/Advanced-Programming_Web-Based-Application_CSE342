@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            
+            <nav>
+                <a class="" href="/">▦ &nbsp; Dashboard</a>
+                <a class="" href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a class="" href="/donors">♙ &nbsp; Manage Donors</a>
+                <a class="" href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a class="" href="/requests">♡ &nbsp; Blood Requests</a>
+                <a class="" href="/donations">✚ &nbsp; Donation Management</a>
+                <a class="" href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a class="" href="/areas">⌖ &nbsp; Area Management</a>
+                <a class="" href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a class="" href="/users">♧ &nbsp; User Management</a>
+                <a class="active" href="/backup">⇧ &nbsp; Database Backup</a>
+                <a class="" href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+
+            <section class="content">
+                <h1>Database Backup</h1>
+                <p class="sub">Download a copy of the local H2 database file.</p>
+
+                <div class="panel">
+                    <h2>Create Backup</h2>
+                    <p>Download the current database file and keep it in a safe location.</p>
+                    <a class="btn" href="/backup/download">Download Database Backup</a>
+
+                    <hr>
+
+                    <h2>Restore Database Backup</h2>
+                    <p class="muted">Select a previous H2 .mv.db file. For safety, the file is uploaded for manual replacement after stopping the application.</p>
+                    
+                    <form method="post" action="/backup/restore" enctype="multipart/form-data">
+                        <input type="file" name="file" accept=".db,.mv.db" required>
+                        <button class="btn">Upload Backup File</button>
+                    </form>
+
+                    <p class="error" th:if="${error}" th:text="${error}"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
