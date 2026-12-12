@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${monthName} + ' 2026 Analysis | BloodLink'">Monthly Analysis</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" href="/">🩸 BloodLink</a><div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+        <nav>
+            <a href="/">▦ &nbsp; Dashboard</a><a href="/donors/new">＋ &nbsp; Donor Registration</a><a href="/donors">♙ &nbsp; Manage Donors</a>
+            <a href="/search">⌕ &nbsp; Search Blood Donor</a><a href="/requests">♡ &nbsp; Blood Requests</a><a href="/donations">✚ &nbsp; Donation Management</a>
+            <a href="/hospitals">＋ &nbsp; Hospital Management</a><a href="/areas">⌖ &nbsp; Area Management</a><a href="/reports">▤ &nbsp; Reports & Analytics</a>
+            <a class="active" href="/monthly-analysis">▥ &nbsp; Monthly Analysis</a><a href="/users">♧ &nbsp; User Management</a><a href="/backup">⇧ &nbsp; Database Backup</a><a href="/settings">⚙ &nbsp; Settings</a>
+        </nav>
+        <div class="side-bottom"><small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small><a class="logout" href="/logout">↪ &nbsp; Logout</a></div>
+    </aside>
+    <main class="main">
+        <header class="topbar"><span>BloodLink <span class="muted">/ Monthly Analysis</span></span><span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span></header>
+        <section class="content monthly-page">
+            <a class="back-months" href="/monthly-analysis">← Back to all months</a>
+            <div class="monthly-heading"><div><span class="eyebrow">MONTHLY PERFORMANCE · 2026</span><h1 th:text="${monthName} + ' Analysis'">January Analysis</h1><p class="sub">A detailed overview of donors, blood requests and successful donations.</p></div><span class="year-pill" th:text="${monthName}">January</span></div>
+            <div class="monthly-kpis">
+                <div class="monthly-kpi"><span>TOTAL DONORS</span><strong th:text="${totalDonors}">0</strong><small>Registered this month</small></div>
+                <div class="monthly-kpi"><span>TOTAL REQUESTS</span><strong th:text="${totalRequests}">0</strong><small>Created this month</small></div>
+                <div class="monthly-kpi"><span>SUCCESSFUL DONATIONS</span><strong th:text="${successfulDonations}">0</strong><small>Recorded this month</small></div>
+                <div class="monthly-kpi"><span>PENDING REQUESTS</span><strong th:text="${pendingRequests}">0</strong><small>Currently pending</small></div>
+            </div>
+            <div class="chart-grid">
+                <div class="chart-panel"><div class="chart-title"><div><h2>Total Donors</h2><p>New donor registrations in this month</p><small class="chart-preview-note" id="donorMetricNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap chart-mini"><canvas id="donorMetricChart"></canvas></div></div>
+                <div class="chart-panel"><div class="chart-title"><div><h2>Total Requests</h2><p>Blood requests created this month</p><small class="chart-preview-note" id="requestMetricNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap chart-mini"><canvas id="requestMetricChart"></canvas></div></div>
+                <div class="chart-panel"><div class="chart-title"><div><h2>Successful Donations</h2><p>Donations completed this month</p><small class="chart-preview-note" id="donationMetricNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap chart-mini"><canvas id="donationMetricChart"></canvas></div></div>
+                <div class="chart-panel"><div class="chart-title"><div><h2>Pending Requests</h2><p>Requests from this month still pending</p><small class="chart-preview-note" id="pendingMetricNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap chart-mini"><canvas id="pendingMetricChart"></canvas></div></div>
+                <div class="chart-panel"><div class="chart-title"><div><h2>Donors by Blood Group</h2><p>New donor registrations by blood type</p><small class="chart-preview-note" id="bloodGroupNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap chart-doughnut"><canvas id="bloodGroupChart"></canvas></div></div>
+                <div class="chart-panel"><div class="chart-title"><div><h2>Top Donor Areas</h2><p>Areas with the most new donors</p><small class="chart-preview-note" id="areaNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap"><canvas id="areaChart"></canvas></div></div>
+                <div class="chart-panel chart-wide"><div class="chart-title"><div><h2>Hospital Request Count</h2><p>Blood requests grouped by hospital</p><small class="chart-preview-note" id="hospitalNote" hidden>Sample preview · no records yet</small></div></div><div class="chart-wrap"><canvas id="hospitalChart"></canvas></div></div>
+            </div>
+            <div class="monthly-actions">
+                <a href="/donors"><span>♙</span><div><b>Manage Donors</b><small>View, update and manage registered blood donors</small></div><strong>↗</strong></a>
+                <a href="/requests"><span>♡</span><div><b>Manage Blood Requests</b><small>Review and update patient blood requests</small></div><strong>↗</strong></a>
+                <a href="/search"><span>⌕</span><div><b>Search Blood Donor</b><small>Find available donors by blood group and area</small></div><strong>↗</strong></a>
+            </div>
+        </section>
+    </main>
+</div>
+<script th:inline="javascript">
+    const monthlyCharts = /*[[${chartJson}]]*/ '{}';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/monthly-analysis.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

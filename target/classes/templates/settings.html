@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodLink - Settings</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="brand" href="/">🩸 BloodLink</a>
+            <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+            
+            <nav>
+                <a href="/">▦ &nbsp; Dashboard</a>
+                <a href="/donors/new">＋ &nbsp; Donor Registration</a>
+                <a href="/donors">♙ &nbsp; Manage Donors</a>
+                <a href="/search">⌕ &nbsp; Search Blood Donor</a>
+                <a href="/requests">♡ &nbsp; Blood Requests</a>
+                <a href="/donations">✚ &nbsp; Donation Management</a>
+                <a href="/hospitals">＋ &nbsp; Hospital Management</a>
+                <a href="/areas">⌖ &nbsp; Area Management</a>
+                <a href="/reports">▤ &nbsp; Reports & Analytics</a>
+                <a href="/users">♧ &nbsp; User Management</a>
+                <a href="/backup">⇧ &nbsp; Database Backup</a>
+                <a class="active" href="/settings">⚙ &nbsp; Settings</a>
+            </nav>
+
+            <div class="side-bottom">
+                <small>Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)</small>
+                <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <header class="topbar">
+                <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+                <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+            </header>
+
+            <section class="content">
+                <h1>Settings</h1>
+                <p class="sub">Application information and administrator password.</p>
+
+                <!-- Application Information Panel -->
+                <div class="panel">
+                    <h2>Application Information</h2>
+                    <p>
+                        <b>Application:</b> BloodLink<br>
+                        <b>Version:</b> 1.0.0<br>
+                        <b>Mode:</b> Local Web Application<br>
+                        <b>Database:</b> data/bloodlink.mv.db<br>
+                        <b>Default administrator:</b> Admin
+                    </p>
+                </div>
+
+                <!-- Change Password Panel -->
+                <div class="panel">
+                    <h2>Change Password</h2>
+                    <form class="form-grid" method="post" action="/settings/password">
+                        <label>
+                            Current Password
+                            <input type="password" name="oldPassword" required>
+                        </label>
+                        <label>
+                            New Password
+                            <input type="password" name="newPassword" minlength="6" required>
+                        </label>
+                        <label>
+                            Confirm New Password
+                            <input type="password" name="confirmPassword" minlength="6" required>
+                        </label>
+                        <div class="form-actions">
+                            <button class="btn" type="submit">Update Password</button>
+                        </div>
+                    </form>
+
+                    <p class="error" th:if="${error}" th:text="${error}"></p>
+                    <p class="success" th:if="${success}" th:text="${success}"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+
+</html>
+

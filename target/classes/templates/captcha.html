@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Verification - BloodLink</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+    <main class="login-card captcha-page">
+        <div class="logo large">🩸 BloodLink</div>
+        <p class="muted center">SECURITY VERIFICATION</p>
+
+        <div class="captcha-box">
+            <div class="captcha-intro">
+                <div class="captcha-shield">✓</div>
+                <div>
+                    <h2>I'm not a robot</h2>
+                    <p>Help us keep BloodLink safe and secure.</p>
+                </div>
+            </div>
+
+            <p class="captcha-description">
+                This quick check helps protect donor information and prevent automated sign-in attempts.
+                Please confirm that you are a real person, then solve the simple question below.
+            </p>
+
+            <form method="post" action="/login/verify" id="verificationForm">
+                <label class="robot-check" for="robotCheck">
+                    <input type="checkbox" id="robotCheck" name="robotCheck" required>
+                    <span class="robot-checkmark" aria-hidden="true"></span>
+                    <span class="robot-label">I'm not a robot</span>
+                    <span class="captcha-secure-note">Security check</span>
+                </label>
+
+                <div class="captcha-math" id="captchaMath" hidden>
+                    <div class="captcha-math-heading">
+                        <strong>Quick math challenge</strong>
+                        <p>Solve this to continue signing in.</p>
+                    </div>
+                    <div class="captcha-question" th:text="${captchaQuestion}">2 + 3</div>
+                    <label class="sr-only" for="captchaAnswer">Your answer</label>
+                    <input id="captchaAnswer" name="captchaAnswer" type="number"
+                           inputmode="numeric" placeholder="Enter your answer" required disabled>
+                </div>
+
+                <p class="login-error" th:if="${error}" th:text="${error}"></p>
+                <button type="submit" class="btn full" id="verifyButton" disabled>VERIFY &amp; CONTINUE</button>
+            </form>
+        </div>
+
+        <p class="captcha-footer">Your verification helps keep the BloodLink community protected.</p>
+        <a class="captcha-back" href="/login">Back to login</a>
+    </main>
+
+    <script>
+        const robotCheckbox = document.getElementById('robotCheck');
+        const mathChallenge = document.getElementById('captchaMath');
+        const answerInput = document.getElementById('captchaAnswer');
+        const verifyButton = document.getElementById('verifyButton');
+
+        robotCheckbox.addEventListener('change', () => {
+            const checked = robotCheckbox.checked;
+            mathChallenge.hidden = !checked;
+            answerInput.disabled = !checked;
+            answerInput.required = checked;
+            verifyButton.disabled = !checked;
+            if (checked) answerInput.focus();
+        });
+    </script>
+</body>
+</html>

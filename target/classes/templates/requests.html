@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodLink - Blood Requests</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <a class="brand" href="/">🩸 BloodLink</a>
+      <div class="side-caption">OFFLINE BLOOD MANAGEMENT</div>
+
+      <nav>
+        <a href="/">▦ &nbsp; Dashboard</a>
+        <a href="/donors/new">＋ &nbsp; Donor Registration</a>
+        <a href="/donors">♙ &nbsp; Manage Donors</a>
+        <a href="/search">⌕ &nbsp; Search Blood Donor</a>
+        <a class="active" href="/requests">♡ &nbsp; Blood Requests</a>
+        <a href="/donations">✚ &nbsp; Donation Management</a>
+        <a href="/hospitals">＋ &nbsp; Hospital Management</a>
+        <a href="/areas">⌖ &nbsp; Area Management</a>
+        <a href="/reports">▤ &nbsp; Reports &amp; Analytics</a>
+        <a href="/users">♧ &nbsp; User Management</a>
+        <a href="/backup">⇧ &nbsp; Database Backup</a>
+        <a href="/settings">⚙ &nbsp; Settings</a>
+      </nav>
+
+      <div class="side-bottom">
+        <small>
+          Signed in: <b th:text="${user}">Admin</b> (<span th:text="${role}">Admin</span>)
+        </small>
+        <a class="logout" href="/logout">↪ &nbsp; Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main">
+      <header class="topbar">
+        <span>BloodLink <span class="muted">/ Smart Blood Donor Management</span></span>
+        <span class="user-chip">● &nbsp;<span th:text="${user}">Admin</span></span>
+      </header>
+
+      <section class="content">
+        <!-- Page Heading -->
+        <div class="heading-row">
+          <div>
+            <h1>Blood Requests</h1>
+            <p class="sub">Create and manage patient blood requests.</p>
+          </div>
+          <a class="btn" href="/requests/new">＋ New Request</a>
+        </div>
+
+        <!-- Requests Table -->
+        <div class="panel table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Patient</th>
+                <th>Group</th>
+                <th>Area</th>
+                <th>Hospital</th>
+                <th>Bags</th>
+                <th>Needed Date</th>
+                <th>Contact</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="r : ${rows}">
+                <td th:text="${r.requestCode}"></td>
+                <td th:text="${r.patientName}"></td>
+                <td th:text="${r.bloodGroup}"></td>
+                <td th:text="${r.area}"></td>
+                <td th:text="${r.hospital}"></td>
+                <td th:text="${r.bags}"></td>
+                <td th:text="${r.neededDate}"></td>
+                <td th:text="${r.contact}"></td>
+                <td th:text="${r.priority}"></td>
+                <td>
+                  <span class="pill" th:text="${r.status}"></span>
+                </td>
+                <td class="actions">
+                  <form method="post" th:action="@{/requests/{id}/status(id=${r.id})}">
+                    <select name="status">
+                      <option value="Pending" th:selected="${r.status == 'Pending'}">Pending</option>
+                      <option value="Fulfilled" th:selected="${r.status == 'Fulfilled'}">Fulfilled</option>
+                      <option value="Cancelled" th:selected="${r.status == 'Cancelled'}">Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn tiny secondary">Update</button>
+                  </form>
+
+                  <form method="post" th:action="@{/requests/{id}/delete(id=${r.id})}"
+                        onsubmit="return confirm('Delete this request?')">
+                    <button type="submit" class="btn tiny danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+
+              <tr th:if="${#lists.isEmpty(rows)}">
+                <td colspan="11" class="empty">No blood requests yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+
+</html>
